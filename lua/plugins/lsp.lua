@@ -60,7 +60,13 @@ return {
       })
 
       vim.lsp.config("rust_analyzer", {
-        settings = { ["rust-analyzer"] = { check = { command = "clippy" } } },
+        settings = {
+          ["rust-analyzer"] = {
+            check = { command = "clippy" },
+            -- Punctuation tokens let the colorscheme color `::`, `,` and brackets.
+            semanticHighlighting = { punctuation = { enable = true } },
+          },
+        },
       })
 
       vim.lsp.config("lua_ls", {

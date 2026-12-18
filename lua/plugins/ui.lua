@@ -1,3 +1,6 @@
+local ukiyo_dir = vim.env.NVIM_UKIYO_DIR
+local use_ukiyo = ukiyo_dir ~= nil and ukiyo_dir ~= ""
+
 return {
   {
     "b0o/incline.nvim",
@@ -15,13 +18,36 @@ return {
     },
   },
   {
-    "rose-pine/neovim",
-    name = "rose-pine",
+    "karazuri/nvim",
+    name = "karazuri",
     lazy = false,
     priority = 1000,
     config = function()
+      vim.cmd.colorscheme(use_ukiyo and "ukiyo" or "karazuri-yoru")
+    end,
+  },
+  {
+    "gloaming",
+    dir = "~/dev/stuff/gloaming",
+    lazy = true,
+    config = function()
+      require("gloaming").setup({ variant = "dawn" }) -- or "rainbow", "entropy"
+    end,
+  },
+  {
+    "ukiyo",
+    dir = ukiyo_dir,
+    enabled = use_ukiyo,
+    lazy = true,
+    main = "ukiyo",
+    opts = { transparent = false },
+  },
+  {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    lazy = true,
+    config = function()
       require("rose-pine").setup({ variant = "main", dark_variant = "main", styles = { transparency = true } })
-      vim.cmd.colorscheme("rose-pine")
     end,
   },
   {

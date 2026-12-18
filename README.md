@@ -2,7 +2,7 @@
 
 A Neovim setup for working alongside coding agents. Agents write the code in their own git worktrees, and Neovim is where I review it: read the diff, check CI, comment on the PR and merge. The agents themselves run outside Neovim (I use T3 Code), so there is no AI plugin here.
 
-It covers Python (FastAPI), TypeScript (React, Vite, Electron) and Rust, uses [lazy.nvim](https://github.com/folke/lazy.nvim) for plugins and [Rose Pine](https://github.com/rose-pine/neovim) for colors.
+It covers Python (FastAPI), TypeScript (React, Vite, Electron) and Rust, uses [lazy.nvim](https://github.com/folke/lazy.nvim) for plugins and defaults to the Umi variant of [Karazuri](https://github.com/karazuri/nvim).
 
 ## How a review goes
 
@@ -69,11 +69,13 @@ gh extension install dlvhdr/gh-dash
 ## Install
 
 ```sh
-git clone https://github.com/rishitxyz/nvim-config ~/.config/nvim
+git clone https://github.com/karazuri/nvim-config ~/.config/nvim
 nvim
 ```
 
 The first launch installs the plugins, Treesitter parsers, language servers and formatters. The project picker looks for repos in `~/dev/*` and agent worktrees in `~/.t3/worktrees`. Change `project_roots()` in `lua/plugins/editor.lua` if yours live elsewhere.
+
+To use a local Ukiyo checkout, start Neovim with `NVIM_UKIYO_DIR=/path/to/ukiyo/nvim nvim`.
 
 ## Neovide font
 
